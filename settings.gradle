@@ -21,3 +21,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "JetPackExample"
 include ':app'
+include ':lifecycle'
+include ':navigation'
+include ':viewmodel'
