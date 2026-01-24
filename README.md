@@ -7,3 +7,8 @@
 # Navigation
 
 导航组件，用在单Activity多Fragment结构，避免手动用FragmentManager/FragmentTransaction管理Fragment切换
+
+# ViewModel
+
+请看安卓MVX发展史
+
