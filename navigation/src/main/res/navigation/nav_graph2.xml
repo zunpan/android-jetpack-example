@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/firstFragment"
+    android:id="@+id/nav_graph2.xml">
+
+    <fragment
+        android:id="@+id/firstFragment"
+        android:name="com.example.navigation.navigationui.FirstFragment"
+        android:label="MainFragment"/>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.navigation.navigationui.SettingsFragment"
+        android:label="SettingsFragment"/>
+</navigation>
