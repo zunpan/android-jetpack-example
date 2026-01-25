@@ -1,5 +1,6 @@
 package com.example.room;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
@@ -20,7 +21,7 @@ public interface StudentDao {
     void updateStudent(Student student);
 
     @Query("select * from student")
-    List<Student> getStudentList();
+    LiveData<List<Student>> getStudentList();
 
     @Query("select * from student where id = :id")
     Student getStudentById(int id);

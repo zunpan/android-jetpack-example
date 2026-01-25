@@ -12,6 +12,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
@@ -39,8 +41,6 @@ public class MainActivity extends AppCompatActivity {
         RecyclerView recyclerView = findViewById(R.id.rv_student_list);
         recyclerView.setAdapter(adapter);
 
-        refreshData();
-
         findViewById(R.id.btn_add_student).setOnClickListener(v -> {
             showEditDialog(null);
         });
@@ -58,10 +58,14 @@ public class MainActivity extends AppCompatActivity {
                         }
                     }).show();
         });
-    }
 
-    private void refreshData() {
-        new QueryTask().execute();
+        StudentViewModel studentViewModel = new ViewModelProvider(this).get(StudentViewModel.class);
+        studentViewModel.getLiveDataStudent().observe(this, new Observer<List<Student>>() {
+            @Override
+            public void onChanged(List<Student> students) {
+                adapter.setStudents(students);
+            }
+        });
     }
 
     private class InsertTask extends AsyncTask<Student, Void, Void> {
@@ -69,11 +73,6 @@ public class MainActivity extends AppCompatActivity {
         protected Void doInBackground(Student... students) {
             studentDao.insertStudent(students[0]);
             return null;
-        }
-
-        @Override
-        protected void onPostExecute(Void unused) {
-            refreshData();
         }
     }
 
@@ -83,11 +82,6 @@ public class MainActivity extends AppCompatActivity {
             studentDao.deleteStudent(students[0]);
             return null;
         }
-
-        @Override
-        protected void onPostExecute(Void unused) {
-            refreshData();
-        }
     }
 
     private class UpdateTask extends AsyncTask<Student, Void, Void> {
@@ -95,23 +89,6 @@ public class MainActivity extends AppCompatActivity {
         protected Void doInBackground(Student... students) {
             studentDao.updateStudent(students[0]);
             return null;
-        }
-
-        @Override
-        protected void onPostExecute(Void unused) {
-            refreshData();
-        }
-    }
-
-    private class QueryTask extends AsyncTask<Void, Void, List<Student>> {
-        @Override
-        protected List<Student> doInBackground(Void... voids) {
-            return studentDao.getStudentList();
-        }
-
-        @Override
-        protected void onPostExecute(List<Student> students) {
-            adapter.setStudents(students);
         }
     }
 
