@@ -99,10 +99,12 @@ public class MainActivity extends AppCompatActivity {
 
         final EditText etName = view.findViewById(R.id.et_name);
         final EditText etAge = view.findViewById(R.id.et_age);
+        final EditText etGender = view.findViewById(R.id.et_gender);
 
         if (student != null) {
             etName.setText(student.name);
             etAge.setText(student.age);
+            etGender.setText(student.gender.toString());
             builder.setTitle("修改学生信息");
         } else {
             builder.setTitle("添加学生");
@@ -112,11 +114,14 @@ public class MainActivity extends AppCompatActivity {
         builder.setPositiveButton("确定", (dialog, which) -> {
             String name = etName.getText().toString();
             String age = etAge.getText().toString();
+            int gender = Integer.parseInt(etGender.getText().toString());
+
             if (student == null) {
-                new InsertTask().execute(new Student(name, age));
+                new InsertTask().execute(new Student(name, age,gender));
             } else {
                 student.name = name;
                 student.age = age;
+                student.gender = gender;
                 new UpdateTask().execute(student);
             }
         });

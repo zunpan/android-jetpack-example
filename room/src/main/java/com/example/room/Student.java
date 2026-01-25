@@ -17,16 +17,20 @@ public class Student {
     @ColumnInfo(name = "age", typeAffinity = ColumnInfo.TEXT)
     public String age;
 
+    @ColumnInfo(name = "gender", typeAffinity = ColumnInfo.INTEGER)
+    public Integer gender;
+
     /**
      * Room默认使用这个构造器
      * @param id
      * @param name
      * @param age
      */
-    public Student(int id, String name, String age) {
+    public Student(int id, String name, String age, int gender) {
         this.id = id;
         this.name = name;
         this.age = age;
+        this.gender = gender;
     }
 
     /**
@@ -35,9 +39,10 @@ public class Student {
      * @param age
      */
     @Ignore
-    public Student(String name, String age) {
+    public Student(String name, String age, int gender) {
         this.name = name;
         this.age = age;
+        this.gender = gender;
     }
 
 }

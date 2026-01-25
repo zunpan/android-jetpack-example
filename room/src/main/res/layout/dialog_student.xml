@@ -19,4 +19,12 @@
         android:inputType="number"
         android:layout_marginTop="10dp" />
 
+    <EditText
+        android:id="@+id/et_gender"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="性别"
+        android:inputType="number"
+        android:layout_marginTop="10dp" />
+
 </LinearLayout>

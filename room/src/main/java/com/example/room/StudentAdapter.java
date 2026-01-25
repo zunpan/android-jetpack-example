@@ -33,7 +33,7 @@ public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.StudentV
     @NonNull
     @Override
     public StudentViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View itemView = LayoutInflater.from(parent.getContext()).inflate(android.R.layout.simple_list_item_2, parent, false);
+        View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.student_item, parent, false);
         return new StudentViewHolder(itemView);
     }
 
@@ -42,6 +42,7 @@ public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.StudentV
         Student current = students.get(position);
         holder.textViewName.setText(current.name);
         holder.textViewAge.setText("年龄：" + current.age);
+        holder.textViewGender.setText("性别：" + current.gender);
 
         holder.itemView.setOnLongClickListener(v-> {
             if (longClickListener != null) {
@@ -59,11 +60,13 @@ public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.StudentV
     static class StudentViewHolder extends RecyclerView.ViewHolder {
         private final TextView textViewName;
         private final TextView textViewAge;
+        private final TextView textViewGender;
 
         public StudentViewHolder(@NonNull View itemView) {
             super(itemView);
-            textViewName = itemView.findViewById(android.R.id.text1);
-            textViewAge = itemView.findViewById(android.R.id.text2);
+            textViewName = itemView.findViewById(R.id.text1);
+            textViewAge = itemView.findViewById(R.id.text2);
+            textViewGender = itemView.findViewById(R.id.text3);
         }
     }
 }
