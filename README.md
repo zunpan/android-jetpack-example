@@ -17,3 +17,13 @@
 LiveData（实时数据）将数据包装起来，使数据成为被观察者，当数据发生变化时自动通知观察者（包括页面）。
 
 postValue()用在非UI线程，setValue()用在UI线程
+
+# Room
+
+Room搭配LiveData可以不用查询直接实现页面更新
+
+Migration用来升级数据库
+
+表的修改一般通过销毁重建实现
+
+如果用户第一次安装，直接安装最新版；如果用户升级，会找Migration，找不到就报错，开发阶段可以开启fallbackToDestructiveMigration，失败了直接安装最新版
