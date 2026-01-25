@@ -44,9 +44,10 @@ public abstract class MyDatabase extends RoomDatabase {
                             context.getApplicationContext(),
                             MyDatabase.class,
                             DATABASE_NAME)
-                    .addMigrations(MIGRATION_1_2,MIGRATION_2_3,MIGRATION_3_4)
+                    // .addMigrations(MIGRATION_1_2,MIGRATION_2_3,MIGRATION_3_4)
                     // 升级失败时会删除数据库，重建最新版本，开发阶段使用
-                    .fallbackToDestructiveMigration()
+                    // .fallbackToDestructiveMigration()
+                    .createFromAsset("databases/students.db")
                     .build();
         }
         return databaseInstance;
