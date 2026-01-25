@@ -114,7 +114,7 @@ public class MainActivity extends AppCompatActivity {
         builder.setPositiveButton("确定", (dialog, which) -> {
             String name = etName.getText().toString();
             String age = etAge.getText().toString();
-            int gender = Integer.parseInt(etGender.getText().toString());
+            String gender = etGender.getText().toString();
 
             if (student == null) {
                 new InsertTask().execute(new Student(name, age,gender));

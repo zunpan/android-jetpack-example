@@ -17,8 +17,8 @@ public class Student {
     @ColumnInfo(name = "age", typeAffinity = ColumnInfo.TEXT)
     public String age;
 
-    @ColumnInfo(name = "gender", typeAffinity = ColumnInfo.INTEGER)
-    public Integer gender;
+    @ColumnInfo(name = "gender", typeAffinity = ColumnInfo.TEXT)
+    public String gender;
 
     /**
      * Room默认使用这个构造器
@@ -26,7 +26,7 @@ public class Student {
      * @param name
      * @param age
      */
-    public Student(int id, String name, String age, int gender) {
+    public Student(int id, String name, String age, String gender) {
         this.id = id;
         this.name = name;
         this.age = age;
@@ -39,7 +39,7 @@ public class Student {
      * @param age
      */
     @Ignore
-    public Student(String name, String age, int gender) {
+    public Student(String name, String age, String gender) {
         this.name = name;
         this.age = age;
         this.gender = gender;
