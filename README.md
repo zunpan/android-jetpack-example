@@ -12,3 +12,8 @@
 
 请看安卓MVX发展史
 
+# LiveData
+
+LiveData（实时数据）将数据包装起来，使数据成为被观察者，当数据发生变化时自动通知观察者（包括页面）。
+
+postValue()用在非UI线程，setValue()用在UI线程
