@@ -27,3 +27,13 @@ Migration用来升级数据库
 表的修改一般通过销毁重建实现
 
 如果用户第一次安装，直接安装最新版；如果用户升级，会找Migration，找不到就报错，开发阶段可以开启fallbackToDestructiveMigration，失败了直接安装最新版
+
+# WorkManager
+
+WorkManager三个特点：
+
+1. 针对的是不需要即使完成的任务
+2. 保证任务一定会被执行（存疑）
+3. 兼容范围广
+
+在API 23以上用JobScheduler完成任务，在API 23以下用AlarmManager和Broadcast Receivers组合完成任务，两者最终通过Executor
