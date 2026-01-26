@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="book"
+            type="com.example.databinding.nodatabinding.Book" />
+
+        <import type="com.example.databinding.databinding.BookRatingUtil" />
+
+        <variable
+            name="eventHandler"
+            type="com.example.databinding.databinding.EventHandlerListener" />
+
+        <variable
+            name="imageUrl"
+            type="String" />
+
+        <variable
+            name="localImage"
+            type="int" />
+
+        <variable
+            name="imagePadding"
+            type="int" />
+
+        <variable
+            name="clickHandler"
+            type="com.example.databinding.databinding.DataBindingSimpleTextViewActivity.ClickHandler" />
+
+    </data>
+
+    <LinearLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        tools:context=".nodatabinding.SimpleTextViewActivity">
+
+        <TextView
+            android:id="@+id/tvTitle1"
+            android:text="@{book.title}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/tvAuthor1"
+            android:text="@{book.author}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/tvRating1"
+            android:text="@{BookRatingUtil.getRatingString(book.rating)}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="click me"
+            android:onClick="@{eventHandler.onButtonClicked}" />
+
+        <include
+            layout="@layout/layout_content"
+            app:book="@{book}" />
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:image="@{imageUrl}" />
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:image="@{localImage}" />
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:image="@{imageUrl}"
+            app:defaultImageResource="@{localImage}"
+            app:padding="@{imagePadding}"/>
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="change padding"
+            android:onClick="@{clickHandler.onClick}" />
+
+
+    </LinearLayout>
+</layout>

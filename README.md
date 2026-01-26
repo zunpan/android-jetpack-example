@@ -37,3 +37,14 @@ WorkManager三个特点：
 3. 兼容范围广
 
 在API 23以上用JobScheduler完成任务，在API 23以下用AlarmManager和Broadcast Receivers组合完成任务，两者最终通过Executor
+
+# DataBinding
+
+DataBinding优势：
+1. 项目更简洁，部分与UI空间相关的代码可以在布局文件中完成
+2. 不再需要findViewById()方法
+3. 布局文件可以包含简单的业务逻辑。UI控件能够直接与数据模型中的字段绑定，甚至能相应用户交互
+
+DataBinding是Google为了Android能更好实现MVVM架构而设计
+
+
